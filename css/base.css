@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════════
+   base.css — design tokens + global reset
+   Edit tokens here to retheme the entire site
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* ── Color Tokens ───────────────────────────── */
+  --silver:       #C0C0C0;
+  --silver-dim:   #888888;
+  --bg:           #080808;   /* page background */
+  --bg2:          #0f0f0f;   /* slightly lighter surfaces */
+  --bg3:          #161616;   /* cards */
+  --text:         #e8e8e8;   /* primary text */
+  --text-dim:     #555555;   /* muted text */
+
+  /* ── Typography Tokens ──────────────────────── */
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body:    "Cormorant Garamond", serif;
+  --font-mono:    "Space Mono", monospace;
+
+  /* ── Spacing Tokens ─────────────────────────── */
+  --page-x:  60px;   /* horizontal page padding */
+  --section-y: 120px; /* vertical section padding */
+}
+
+/* ── Reset ──────────────────────────────────── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Film Grain Overlay ─────────────────────── */
+#grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px 150px;
+  mix-blend-mode: overlay;
+}
+
+/* ── Background Canvas ──────────────────────── */
+/* This is shared by ALL background modules */
+#hero-canvas {
+  position: fixed;   /* fixed so it stays behind everything while scrolling */
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── Buttons ────────────────────────────────── */
+.btn-primary {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: var(--silver);
+  color: var(--bg);
+  padding: 14px 36px;
+  border: none;
+  cursor: none;
+  transition: opacity .3s;
+}
+.btn-primary:hover { opacity: 0.85; }
+
+.btn-ghost {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--text-dim);
+  padding: 14px 36px;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: none;
+  transition: color .3s, border-color .3s;
+}
+.btn-ghost:hover { color: var(--silver); border-color: rgba(192,192,192,0.4); }
+
+/* ── Animations ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Mobile Responsiveness ──────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --page-x: 40px;
+    --section-y: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-x: 24px;
+    --section-y: 60px;
+  }
+  
+  body {
+    cursor: auto; /* restore normal cursor on touch devices */
+  }
+  
+  #cursor, #cursor-ring {
+    display: none !important;
+  }
+  
+  .btn-primary, .btn-ghost {
+    cursor: pointer;
+    padding: 12px 24px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-x: 16px;
+    --section-y: 48px;
+  }
+}

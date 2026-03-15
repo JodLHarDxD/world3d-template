@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORLD3D — Premium 3D Asset Marketplace Template</title>
+  
+  <!-- SEO Meta -->
+  <meta name="description" content="A premium dark-theme landing page template for 3D asset marketplaces. Features animated solar system background, film grain effects, and modular design.">
+  <meta name="keywords" content="3D assets, marketplace template, landing page, dark theme, WebGL, Three.js, HTML template">
+  <meta name="author" content="JodL Hrs">
+  
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WORLD3D — Premium 3D Asset Marketplace Template">
+  <meta property="og:description" content="Cinematic dark-theme landing page with animated backgrounds. Perfect for 3D asset stores, creative portfolios, and digital marketplaces.">
+  <meta property="og:image" content="assets/preview.png">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WORLD3D Template">
+  <meta name="twitter:description" content="Premium 3D marketplace landing page template with animated backgrounds.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌐%3C/text%3E%3C/svg%3E">
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <!-- ─── STYLES ─────────────────────────────────────────── -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/config-panel.css">
+</head>
+<body>
+
+  <div id="grain"></div>
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ─── BACKGROUND CANVAS ─────────────────────────────── -->
+  <!--
+    SWAP THIS to change the background:
+    - background-orrery.js     → current rings/dust system
+    - background-solar.js      → solar system (coming soon)
+    - background-nebula.js     → deep space nebula
+    - background-grid.js       → cyber grid
+    Just change the src below and the BG object auto-registers.
+  -->
+  <canvas id="hero-canvas"></canvas>
+  <script src="js/background/background-solar.js" defer></script>
+
+  <!-- ─── CONFIG PANEL ──────────────────────────────────── -->
+  <div id="cfg-panel">
+    <!-- injected by config-panel.js based on active background -->
+  </div>
+  <button id="cfg-toggle" onclick="ConfigPanel.toggle()">Config</button>
+
+  <!-- ─── NAV ───────────────────────────────────────────── -->
+  <nav id="main-nav">
+    <div class="nav-logo">WORLD3D</div>
+    <ul class="nav-links">
+      <li><a href="#">Scenes</a></li>
+      <li><a href="#">Models</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">Makers</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Enter Market</a>
+  </nav>
+
+  <!-- ─── SECTIONS ──────────────────────────────────────── -->
+  <main>
+
+    <section id="hero">
+      <div class="hero-eyebrow">Premium 3D Asset Marketplace</div>
+      <h1 class="hero-title">Build<br><span>Worlds.</span><br>Ship Cinema.</h1>
+      <p class="hero-sub">Handcrafted 3D scenes, animated environments, and cinematic models for the web.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Browse Assets</button>
+        <button class="btn-ghost">View Collections</button>
+      </div>
+      <div class="hero-scroll">Scroll to explore</div>
+      <div class="hero-count">2,847 assets</div>
+    </section>
+
+    <div class="marquee-section">
+      <div class="marquee-track">
+        <span class="marquee-item">Cinematic Scenes <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Volumetric Fog <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Particle Systems <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Character Rigs <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Shader Packs <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Environment Kits <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Animated Scenery <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">HDRI Lighting <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">WebGL Ready <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Three.js Compatible <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Cinematic Scenes <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Volumetric Fog <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Particle Systems <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Character Rigs <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Shader Packs <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Environment Kits <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Animated Scenery <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">HDRI Lighting <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">WebGL Ready <span class="marquee-dot">·</span></span>
+        <span class="marquee-item">Three.js Compatible <span class="marquee-dot">·</span></span>
+      </div>
+    </div>
+
+    <section id="featured">
+      <div class="section-label">Featured Assets</div>
+      <div class="featured-grid">
+
+        <div class="asset-card">
+          <!-- SWAP: replace src with any video path -->
+          <video autoplay muted loop playsinline>
+            <source src="assets/void-nebula.mp4" type="video/mp4">
+          </video>
+          <div class="asset-card-always">
+            <div class="asset-tag">Environment</div>
+            <div class="asset-name">Void Nebula</div>
+          </div>
+          <div class="asset-card-overlay">
+            <div class="asset-price">$49 — Commercial License</div>
+            <div class="asset-desc">Animated deep-space environment with volumetric particle drift and god rays.</div>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <video autoplay muted loop playsinline>
+            <source src="assets/iron-cathedral.mp4" type="video/mp4">
+          </video>
+          <div class="asset-card-always">
+            <div class="asset-tag">Scene Kit</div>
+            <div class="asset-name">Iron Cathedral</div>
+          </div>
+          <div class="asset-card-overlay">
+            <div class="asset-price">$79 — Commercial License</div>
+            <div class="asset-desc">Noir-lit cathedral interior with dynamic shadow casting and fog layers.</div>
+          </div>
+        </div>
+
+        <div class="asset-card">
+          <video autoplay muted loop playsinline>
+            <source src="assets/ember-field.mp4" type="video/mp4">
+          </video>
+          <div class="asset-card-always">
+            <div class="asset-tag">Particle System</div>
+            <div class="asset-name">Ember Field</div>
+          </div>
+          <div class="asset-card-overlay">
+            <div class="asset-price">$34 — Commercial License</div>
+            <div class="asset-desc">Slow-floating embers with heat distortion and glow compositing.</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="stats">
+      <div class="stat-cell"><div class="stat-num">2,847<span>+</span></div><div class="stat-label">Total Assets</div></div>
+      <div class="stat-cell"><div class="stat-num">340<span>+</span></div><div class="stat-label">Verified Makers</div></div>
+      <div class="stat-cell"><div class="stat-num">18k<span>+</span></div><div class="stat-label">Downloads</div></div>
+      <div class="stat-cell"><div class="stat-num">4.9<span>★</span></div><div class="stat-label">Avg Rating</div></div>
+    </section>
+
+    <section id="cta">
+      <div class="cta-bg-text">WORLD3D</div>
+      <h2 class="cta-title">Start Building<br>Your World</h2>
+      <p class="cta-sub">Every scene you have imagined. Every asset you need. All in one place.</p>
+      <button class="btn-primary" style="position:relative;z-index:2">Browse Full Catalog</button>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-logo">WORLD3D</div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Sell Assets</a>
+      <a href="#">Licensing</a>
+      <a href="#">Support</a>
+    </div>
+    <div class="footer-copy">© 2025 World3D</div>
+  </footer>
+
+  <!-- ─── CORE JS ────────────────────────────────────────── -->
+  <script src="js/cursor.js"></script>
+  <script src="js/config-panel.js"></script>
+  <script src="js/scroll-reveal.js"></script>
+
+</body>
+</html>

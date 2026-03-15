@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════
+   nav.css — top navigation bar
+   ═══════════════════════════════════════════════ */
+
+#main-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px var(--page-x);
+  background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.3em;
+  color: var(--silver);
+}
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .3s;
+}
+.nav-links a:hover { color: var(--silver); }
+
+.nav-cta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--silver);
+  border: 1px solid rgba(192,192,192,0.3);
+  padding: 10px 24px;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background .3s, color .3s;
+}
+.nav-cta:hover { background: var(--silver); color: var(--bg); }
+
+/* ── Mobile Nav ───────────────────────────────── */
+@media (max-width: 768px) {
+  #main-nav {
+    padding: 20px var(--page-x);
+  }
+  
+  .nav-logo {
+    font-size: 18px;
+    letter-spacing: 0.2em;
+  }
+  
+  .nav-links {
+    display: none; /* hide links on mobile — add hamburger if needed */
+  }
+  
+  .nav-cta {
+    padding: 8px 16px;
+    font-size: 9px;
+  }
+}
